@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* PAGE */
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* APP */
+.music-app {
+    display: flex;
+    gap: 30px;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+
+/* PLAYER */
+.player {
+    width: 300px;
+    color: #fff;
+    text-align: center;
+}
+
+/* ALBUM */
+.album img {
+    width: 100%;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+/* DETAILS */
+.details h2 {
+    font-size: 20px;
+}
+
+.artist {
+    font-size: 13px;
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+/* LIKE */
+.like input,
+.queue input,
+#play-toggle {
+    display: none;
+}
+
+.like label,
+.queue label {
+    font-size: 20px;
+    cursor: pointer;
+    color: #777;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.like label:hover,
+.queue label:hover {
+    transform: scale(1.3);
+}
+
+.like input:checked + label,
+.queue input:checked + label {
+    color: #ff3b5c;
+}
+
+/* PROGRESS BAR */
+.progress {
+    width: 100%;
+    height: 6px;
+    background: #333;
+    border-radius: 5px;
+    margin: 15px 0;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #ff3b5c, #ff7a18);
+}
+
+/* MOVE PLAY LINE WHEN PLAYING */
+#play-toggle:checked ~ .progress .progress-fill {
+    animation: playline 8s linear infinite;
+}
+
+@keyframes playline {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* CONTROLS */
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    font-size: 22px;
+}
+
+/* PLAY BUTTON */
+.play-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff3b5c, #ff7a18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.play-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 20px rgba(255, 59, 92, 0.8);
+}
+
+/* PLAY / PAUSE ICONS */
+.play-icon,
+.pause-icon {
+    position: absolute;
+    font-size: 26px;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.pause-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+#play-toggle:checked + .progress + .controls .play-icon {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+#play-toggle:checked + .progress + .controls .pause-icon {
+    opacity: 1;
+    transform: scale(1);
+}
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #aaa;
+}
+
+/* QUEUE */
+.queue {
+    width: 260px;
+    color: #fff;
+    margin-bottom: 0px;
+}
+.next {
+    margin-top:0px ;
+    margin-bottom: 5px;
+}
+.queue h3 {
+    margin-bottom: 15px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 6px;
+}
+
+.queue-item {
+    background: rgba(255,255,255,0.08);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.queue-item span {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+}
+
+.queue-item small {
+    font-size: 11px;
+    color: rgb(241, 239, 239);
+}
+
+.queue-item:hover {
+    transform: translateX(6px);
+    background: rgba(255,255,255,0.15);
+}
+
